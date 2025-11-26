@@ -1,0 +1,35 @@
+# Compiled Object files
+*.o
+*.obj
+
+# Executables
+*.exe
+*.out
+a.out
+
+# Debug symbols
+*.dSYM/
+*.su
+
+# Libraries
+*.a
+*.lib
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE specific
+.vscode/
+.idea/
+*.code-workspace
+
+# Test outputs
+test
+test_*
+output.txt
