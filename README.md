@@ -23,24 +23,40 @@ Simple comparison-based sorting algorithm that repeatedly steps through the list
 Efficient, stable, divide-and-conquer sorting algorithm that divides the array into halves, sorts them, and merges them back together.
 
 **Implementations:**
-- `6.9_mergesort.c` / `6.9_mergesort.h` - Basic merge sort (power of 2 sizes)
+
+**Basic Merge Sort (Power of 2 sizes only):**
+- `6.9_mergesort.c` / `6.9_mergesort.h` - Iterative merge sort (requires array size to be power of 2)
 - `6.9_test_mergesort.c` - Test file for basic version
-- `ex19.c` - Extended merge sort for any array size
+
+**Advanced: Iterative Merge Sort for ANY Array Size** ⭐
+- `ex19.c` - **Non-recursive iterative merge sort that handles arrays of any size**
+  - Breaks array into power-of-2 factors (e.g., 27 = 16 + 8 + 2 + 1)
+  - Sorts each factor independently using iterative merge sort
+  - Merges all sorted subarrays progressively
+  - **No recursion** - pure iterative approach
+  - Includes performance comparison with recursive version and bubble sort
+
+**Recursive Merge Sort:**
+- `recursive_merge.c` - Classic recursive divide-and-conquer implementation
+- `mergesort_for_all_sizes(int)/` - Recursive version handling any array size
+
+**Other Implementations:**
 - `ex37.c` - String merge sort implementation
 - `merge_sort_stdlib.c` - Using stdlib comparison functions
+- `test_merge.c` - Performance testing and comparison
 
-**Generic Implementations:**
-- `mergesort_generic/` - Generic merge sort for any data type
+**Generic Implementations (void* for any data type):**
+- `mergesort_generic/` - Generic merge sort
   - `mergesort.c` / `mergesort.h` - Main implementation
   - `mergesort_test.c` - Test with multiple types
   - `another_version/` - Alternative approach
   - `arash_version/` - Collaborative implementation
 
-**Special Purpose:**
-- `mergesort_for_all_sizes(int)/` - Handles arrays of any size (not just powers of 2)
-  - Recursively breaks array into power-of-2 sized subarrays
-  - Sorts each subarray
-  - Merges sorted subarrays
+**Helper Files:**
+- `6.9_merge.c` - Core merge function for combining sorted arrays
+- `fill_array.c` - Array initialization utilities
+- `timer.c` - Performance timing utilities
+- `6.3_swap.c` - Swap helper function
 
 **Time Complexity:**
 - Best: O(n log n)
@@ -211,10 +227,20 @@ cd bubble_sort
 gcc -Wall -o bubble bubble_sort.c
 ./bubble
 
-# Merge sort (basic)
+# Merge sort (basic - power of 2 only)
 cd merge_sort
-gcc -Wall -o merge 6.9_mergesort.c 6.9_test_mergesort.c
+gcc -Wall -o merge 6.9_mergesort.c 6.9_merge.c 6.9_test_mergesort.c
 ./merge
+
+# Iterative merge sort for ANY array size (ex19)
+cd merge_sort
+gcc -Wall -o ex19 ex19.c
+./ex19
+
+# Recursive merge sort
+cd merge_sort
+gcc -Wall -o recursive recursive_merge.c
+./recursive
 
 # Quick sort (from book)
 cd quick_sort/BOOK
@@ -263,8 +289,14 @@ gcc -Wall -o timing ex23_10000_qsort_time.c
 - **Divide & Conquer**: Splits array recursively
 - **Stability**: Maintains relative order of equal elements
 - **Generic Implementation**: Uses `void*` and comparison functions
-- **Power of 2 Constraint**: Basic version requires array size as power of 2
-- **Extended Version**: Handles any size by breaking into power-of-2 subarrays
+- **Power of 2 Constraint**: Basic version (6.9_mergesort.c) requires array size as power of 2
+- **Iterative for Any Size** ⭐: `ex19.c` implements non-recursive merge sort for arrays of ANY size
+  - Decomposes array size into sum of powers of 2 (e.g., 27 = 16 + 8 + 2 + 1)
+  - Sorts each power-of-2 subarray iteratively
+  - Progressively merges sorted subarrays
+  - **Pure iterative** - no recursion, no stack overflow risk
+  - More memory efficient than recursive version
+- **Recursive Version**: Classic implementation with divide-and-conquer recursion
 
 ### Quick Sort
 - **Pivot Selection**: Critical for performance
